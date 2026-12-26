@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #081510;
+  --bg-card: #12271E;
+  --bg-elevated: #19352A;
+  --border-subtle: #294239;
+  --text-primary: #EDF4E9;
+  --text-muted: #A8C4B4;
+}
+
+html.light {
+  color-scheme: light;
+  --bg-canvas: #F3F6F1;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #E8F2EB;
+  --border-subtle: #D5E2D8;
+  --text-primary: #12271E;
+  --text-muted: #445E50;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Manrope", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.leaflet-container {
+  background: #0b1c15;
+  font-family: "Manrope", system-ui, sans-serif;
+}
