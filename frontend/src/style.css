@@ -38,3 +38,33 @@ h1, h2, h3, h4, .font-display {
   background: #0b1c15;
   font-family: "Manrope", system-ui, sans-serif;
 }
+
+
+/* Readability pass: shared across all views. */
+:root { --text-muted: #BED4C7; }
+html.light { --text-muted: #3D5548; }
+body { font-size: 17px; line-height: 1.55; }
+.text-\[10px\] { font-size: 13px; line-height: 19px; }
+.text-\[11px\] { font-size: 14px; line-height: 20px; }
+.text-\[15px\] { font-size: 17px; line-height: 26px; }
+header h1 { font-size: clamp(23px, 2vw, 28px); line-height: 1.25; }
+input, select, textarea { font-size: 16px; }
+aside { flex-shrink: 0; }
+aside nav button { text-align: left; min-height: 42px; }
+aside nav .truncate { white-space: normal; overflow: visible; text-overflow: clip; }
+main { overflow-wrap: anywhere; }
+.recharts-cartesian-axis-tick-value { font-size: 14px; fill: var(--text-muted); }
+.recharts-default-tooltip { font-size: 14px; }
+.recharts-legend-item-text { font-size: 14px; }
+.leaflet-popup-content { font-size: 15px; line-height: 1.5; }
+.leaflet-control-attribution { font-size: 11px; }
+html.light .text-\[\#B9F568\] { color: #3D650C; }
+html.light .text-\[\#10B981\] { color: #08734F; }
+html.light .text-\[\#D9B878\] { color: #795514; }
+/* Keep labels on the fixed dark landing illustration legible in either theme. */
+svg[aria-label="Illustrative rescue coordination network diagram"] text { font-size: 10px; }
+@media (max-width: 640px) {
+  main { padding: 14px !important; }
+  header { gap: 12px; }
+  header > div { flex-wrap: wrap; }
+}

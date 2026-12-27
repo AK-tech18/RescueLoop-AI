@@ -108,15 +108,11 @@ export function LiveOperations({
   const donorLat = activePlan?.donor?.lat ?? 28.5706;
   const donorLon = activePlan?.donor?.lon ?? 77.3261;
 
-  const tileUrl =
-    theme === "dark"
-      ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-      : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
-  const tileAttribution =
-    theme === "dark"
-      ? "&copy; OpenStreetMap contributors &copy; CARTO"
-      : "&copy; OpenStreetMap contributors";
+ const tileUrl =
+  "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
+const tileAttribution =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
   return (
     <div className="space-y-5">
       {error && (
