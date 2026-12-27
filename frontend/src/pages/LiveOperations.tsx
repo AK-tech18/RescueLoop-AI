@@ -144,8 +144,8 @@ const tileAttribution =
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)]">
-          <MapContainer center={[28.57, 77.36]} zoom={12} style={{ height: 420, width: "100%" }}>
+        <div className="h-[300px] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] sm:h-[340px] lg:h-[390px] xl:h-[430px] 2xl:h-[480px]">
+          <MapContainer center={[28.57, 77.36]} zoom={12} style={{ height: "100%", width: "100%" }}>
             <TileLayer key={theme} attribution={tileAttribution} url={tileUrl} />
 
             {/* Donor Marker */}
@@ -255,8 +255,8 @@ const tileAttribution =
       </SurfaceCard>
 
       {/* Active Allocations & Fleet / Disruptions */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        <SurfaceCard className="lg:col-span-7">
+      <div className="grid gap-5 xl:grid-cols-12">
+        <SurfaceCard className="min-w-0 xl:col-span-7">
           <h3 className="mb-3 font-display text-base font-semibold">
             Active Allocation &amp; Delivery Confirmation
           </h3>
@@ -287,14 +287,14 @@ const tileAttribution =
                           {a.meals} Meals · ETA {a.eta} min · {a.distance_km ?? a.km} km · {a.vehicle_name}
                         </p>
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex shrink-0 flex-wrap gap-2">
                         <ActionButton
                           variant="secondary"
                           disabled={busy || isDone}
                           onClick={() => confirmDelivery(a.id, a.meals)}
                           className="px-3 py-1.5 text-xs"
                         >
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
                           {isDone ? "Delivered" : "Confirm Delivery"}
                         </ActionButton>
                         <ActionButton
@@ -329,7 +329,7 @@ const tileAttribution =
           )}
         </SurfaceCard>
 
-        <div className="space-y-5 lg:col-span-5">
+        <div className="min-w-0 space-y-5 xl:col-span-5">
           <SurfaceCard>
             <div className="mb-3 flex items-center justify-between">
               <div>

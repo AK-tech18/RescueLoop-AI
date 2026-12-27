@@ -244,7 +244,7 @@ export function DonationManagement({ onPlanGenerated }: DonationManagementProps)
 
       {/* Search & Filter */}
       <div className="flex flex-wrap gap-3">
-        <div className="relative flex-1 min-w-[220px]">
+        <div className="relative min-w-[200px] flex-1">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
           <input
             value={search}
@@ -256,7 +256,7 @@ export function DonationManagement({ onPlanGenerated }: DonationManagementProps)
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-sm outline-none"
+          className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-sm outline-none sm:w-auto"
         >
           <option value="all">All Statuses</option>
           <option value="pending">Pending</option>
@@ -266,13 +266,13 @@ export function DonationManagement({ onPlanGenerated }: DonationManagementProps)
       </div>
 
       {/* Donation Cards */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {filtered.map((d) => {
           const donorName = donors.find((dn) => dn.id === d.donor_id)?.name ?? d.donor_id;
           return (
-            <SurfaceCard key={d.id} className="space-y-3">
+            <SurfaceCard key={d.id} className="min-w-0 space-y-3">
               <div className="flex items-start justify-between gap-2">
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-display text-base font-semibold">{d.title}</h3>
                     {d.is_demo && <StatusBadge tone="amber">DEMO</StatusBadge>}

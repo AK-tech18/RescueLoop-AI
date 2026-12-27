@@ -106,7 +106,7 @@ export function RescuePlanner({ activePlan, onPlanUpdated }: RescuePlannerProps)
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricTile label="Available Meals" value={meals} />
         <MetricTile label="Planned Meals" value={plannedTotal} accent="lime" />
         <MetricTile
@@ -186,8 +186,8 @@ export function RescuePlanner({ activePlan, onPlanUpdated }: RescuePlannerProps)
             <h2 className="font-display text-lg font-semibold">Rescue Network Map</h2>
             <StatusBadge tone="neutral">OpenStreetMap</StatusBadge>
           </div>
-          <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)]">
-            <MapContainer center={[28.57, 77.36]} zoom={12} style={{ height: 270, width: "100%" }}>
+          <div className="h-[260px] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] sm:h-[300px] lg:h-[320px] 2xl:h-[380px]">
+            <MapContainer center={[28.57, 77.36]} zoom={12} style={{ height: "100%", width: "100%" }}>
               <TileLayer
                 attribution="&copy; OpenStreetMap contributors"
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -245,7 +245,7 @@ export function RescuePlanner({ activePlan, onPlanUpdated }: RescuePlannerProps)
           </div>
           <StatusBadge tone="amber">Preserves completed deliveries</StatusBadge>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           <ActionButton
             variant="secondary"
             disabled={busy}

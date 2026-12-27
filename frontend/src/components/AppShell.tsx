@@ -88,7 +88,9 @@ export function AppShell({
   onToggleTheme,
   children,
 }: AppShellProps) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(
+    () => typeof window !== "undefined" && window.innerWidth < 1280
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -97,7 +99,7 @@ export function AppShell({
       <aside
         className={cn(
           "hidden border-r border-[var(--border-subtle)] bg-[var(--bg-card)] transition-all duration-200 md:flex md:flex-col",
-          collapsed ? "w-20" : "w-64"
+          collapsed ? "w-20" : "w-56 xl:w-64"
         )}
       >
         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-4">
@@ -195,32 +197,32 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-card)]/70 px-5 py-3.5 backdrop-blur">
-          <div className="flex items-center gap-3">
+        <header className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-card)]/70 px-4 py-3 backdrop-blur sm:px-5 lg:px-6">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
-              className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] md:hidden"
+              className="shrink-0 rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] md:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+            <div className="min-w-0">
+              <p className="truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 RescueLoop AI · Emerald Intelligence
               </p>
-              <h1 className="font-display text-lg font-bold tracking-tight">
+              <h1 className="truncate font-display text-lg font-bold tracking-tight">
                 {VIEW_TITLES[activeView]}
               </h1>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <StatusBadge tone="amber">DEMO MODE</StatusBadge>
 
             <StatusBadge tone={backendOnline ? "emerald" : "danger"}>
               <span
-                className={`h-2 w-2 rounded-full ${
+                className={`h-2 w-2 shrink-0 rounded-full ${
                   backendOnline ? "bg-[#10B981]" : "bg-red-400"
                 }`}
               />
@@ -233,7 +235,7 @@ export function AppShell({
               type="button"
               onClick={onToggleTheme}
               aria-label="Toggle color theme"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[#10B981]/60"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[#10B981]/60"
             >
               {theme === "dark" ? (
                 <>
@@ -250,7 +252,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1480px] flex-1 p-5 lg:p-6">{children}</main>
+        <main className="mx-auto w-full max-w-[1680px] flex-1 p-4 sm:p-5 lg:p-6 2xl:max-w-[1840px]">{children}</main>
       </div>
     </div>
   );

@@ -56,7 +56,7 @@ export function ImpactIntelligence() {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricTile
           label="Confirmed Delivered"
           value={loading ? "…" : impact?.confirmed_meals_delivered ?? 0}
@@ -87,10 +87,10 @@ export function ImpactIntelligence() {
         />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         {/* NGO Planned vs Delivered */}
-        <SurfaceCard>
-          <div className="mb-4 flex items-center justify-between">
+        <SurfaceCard className="min-w-0">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-display text-base font-semibold">
               NGO Contribution: Planned vs. Confirmed Delivered
             </h3>
@@ -101,7 +101,7 @@ export function ImpactIntelligence() {
               No active rescue plan allocations recorded yet. Run a plan to populate NGO metrics.
             </p>
           ) : (
-            <div className="h-64 w-full">
+            <div className="h-64 w-full min-w-0 xl:h-72 2xl:h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={impact.ngo_breakdown}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#294239" />
@@ -129,8 +129,8 @@ export function ImpactIntelligence() {
         </SurfaceCard>
 
         {/* Plan Recovery Snapshots */}
-        <SurfaceCard>
-          <div className="mb-4 flex items-center justify-between">
+        <SurfaceCard className="min-w-0">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-display text-base font-semibold">
               Plan &amp; Replanning Recovery Snapshots
             </h3>
@@ -141,7 +141,7 @@ export function ImpactIntelligence() {
               No plan history yet. Trigger initial &amp; replanned runs to compare recovery.
             </p>
           ) : (
-            <div className="h-64 w-full">
+            <div className="h-64 w-full min-w-0 xl:h-72 2xl:h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={impact.plan_snapshots}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#294239" />

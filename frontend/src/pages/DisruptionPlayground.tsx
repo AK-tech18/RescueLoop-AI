@@ -231,7 +231,7 @@ export function DisruptionPlayground({
         </div>
 
         {/* Step Progress Indicator */}
-        <div className="grid gap-2.5 sm:grid-cols-4">
+        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
           {steps.map((s) => {
             const isCurrent = currentStep === s.num && !s.done;
             return (
@@ -270,7 +270,7 @@ export function DisruptionPlayground({
       )}
 
       {/* KPI Strip */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricTile label="Surplus Pool" value="300 Meals" />
         <MetricTile
           label="Preserved Delivered"
@@ -403,8 +403,8 @@ export function DisruptionPlayground({
                           : "border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40"
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex min-w-0 flex-wrap items-center gap-2">
                         <span className="font-display font-bold">NGO {d.ngo_id}</span>
                         <span className="text-xs text-[var(--text-muted)]">
                           {d.before_meals} <ArrowRight className="inline h-3 w-3" /> {d.after_meals} Meals

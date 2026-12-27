@@ -25,37 +25,37 @@ export function SettingsAbout({
             <h2 className="font-display text-lg font-bold">System &amp; Preferences</h2>
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-3.5">
-            <div>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-3.5">
+            <div className="min-w-0">
               <p className="text-sm font-semibold">Color Theme</p>
               <p className="text-xs text-[var(--text-muted)]">
                 Emerald Intelligence dark default or light workspace
               </p>
             </div>
-            <ActionButton variant="secondary" onClick={onToggleTheme}>
+            <ActionButton variant="secondary" onClick={onToggleTheme} className="shrink-0">
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               {theme === "dark" ? "Switch to Light" : "Switch to Dark"}
             </ActionButton>
           </div>
 
           <div className="space-y-2 rounded-xl border border-[var(--border-subtle)] p-3.5 text-xs">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[var(--text-muted)]">Backend Connectivity</span>
               <StatusBadge tone={backendOnline ? "emerald" : "danger"}>
                 {backendOnline ? "Connected" : "Offline"}
               </StatusBadge>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[var(--text-muted)]">Groq API Key Status</span>
               <StatusBadge tone={health?.groq_configured ? "lime" : "amber"}>
                 {health?.groq_configured ? "Configured" : "Fallback Mode"}
               </StatusBadge>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[var(--text-muted)]">Configured Groq Model</span>
               <span className="font-semibold">{health?.groq_model ?? "Unknown"}</span>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[var(--text-muted)]">OSRM Road Routing</span>
               <StatusBadge tone={health?.osrm_enabled ? "emerald" : "neutral"}>
                 {health?.osrm_enabled ? "Enabled (with fallback)" : "Fallback Only"}

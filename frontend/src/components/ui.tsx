@@ -45,7 +45,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide",
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide",
         TONE_MAP[tone],
         className
       )}
@@ -79,7 +79,7 @@ export function ActionButton({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm transition-all disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex min-h-[38px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm transition-all disabled:cursor-not-allowed disabled:opacity-50 sm:px-4",
         BTN_MAP[variant],
         className
       )}
@@ -113,12 +113,12 @@ export function MetricTile({
           : "text-[var(--text-primary)]";
 
   return (
-    <SurfaceCard className="p-4">
-      <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
-        <span>{label}</span>
-        {icon && <span className="opacity-80">{icon}</span>}
+    <SurfaceCard className="min-w-0 p-4">
+      <div className="flex items-center justify-between gap-2 text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+        <span className="truncate">{label}</span>
+        {icon && <span className="shrink-0 opacity-80">{icon}</span>}
       </div>
-      <div className={cn("font-display mt-2 text-2xl font-bold tracking-tight", valueColor)}>
+      <div className={cn("font-display mt-2 text-xl font-bold tracking-tight xl:text-2xl", valueColor)}>
         {value}
       </div>
       {sublabel && <p className="mt-1 text-xs text-[var(--text-muted)]">{sublabel}</p>}

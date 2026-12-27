@@ -95,7 +95,7 @@ export function LandingPage({
 
       {/* Sticky Frosted Navbar */}
       <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)]/70 bg-[var(--bg-canvas)]/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 2xl:max-w-[1440px]">
           <RescueLoopLogo size={38} />
           <div className="flex items-center gap-3">
             <StatusBadge tone={backendOnline ? "emerald" : "neutral"}>
@@ -114,17 +114,17 @@ export function LandingPage({
       </header>
 
       {/* Hero Section */}
-      <section className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-14 pt-12 lg:grid-cols-12 lg:gap-12">
+      <section className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:grid-cols-12 lg:gap-12 2xl:max-w-[1440px]">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="lg:col-span-6"
+          className="min-w-0 lg:col-span-6"
         >
           <StatusBadge tone="lime" className="mb-5">
             Autonomous Food Rescue Coordination
           </StatusBadge>
-          <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="font-display text-[clamp(2rem,4vw,3.35rem)] font-bold leading-[1.08] tracking-tight">
             Surplus is not waste.{" "}
             <span className="text-[#B9F568]">It&apos;s an opportunity.</span>
           </h1>
@@ -291,7 +291,7 @@ export function LandingPage({
       </section>
 
       {/* Problem · Replanning · Safety & Impact */}
-      <section className="relative mx-auto grid max-w-7xl gap-5 px-6 pb-12 md:grid-cols-3">
+      <section className="relative mx-auto grid max-w-7xl gap-5 px-4 pb-12 sm:px-6 md:grid-cols-3 2xl:max-w-[1440px]">
         <SurfaceCard className="transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981]/50">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#D9B878]">
@@ -345,7 +345,7 @@ export function LandingPage({
       </section>
 
       {/* Seven-Agent Architecture */}
-      <section className="relative mx-auto max-w-7xl px-6 pb-16">
+      <section className="relative mx-auto max-w-7xl px-4 pb-16 sm:px-6 2xl:max-w-[1440px]">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#10B981]">

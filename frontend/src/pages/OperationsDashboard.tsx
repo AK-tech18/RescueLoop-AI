@@ -129,9 +129,9 @@ export function OperationsDashboard({
       )}
 
       {/* Map-First Asymmetric Layout */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        {/* Map Hero (8 cols) */}
-        <SurfaceCard className="lg:col-span-8">
+      <div className="grid gap-5 xl:grid-cols-12">
+        {/* Map Hero (8 cols on xl) */}
+        <SurfaceCard className="min-w-0 xl:col-span-8">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-base font-semibold">
@@ -148,8 +148,8 @@ export function OperationsDashboard({
             </StatusBadge>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)]">
-            <MapContainer center={[28.57, 77.36]} zoom={12} style={{ height: 340, width: "100%" }}>
+          <div className="h-[280px] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] sm:h-[320px] lg:h-[360px] xl:h-[390px] 2xl:h-[440px]">
+            <MapContainer center={[28.57, 77.36]} zoom={12} style={{ height: "100%", width: "100%" }}>
               <TileLayer
                 attribution="&copy; OpenStreetMap contributors"
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -206,9 +206,9 @@ export function OperationsDashboard({
           </div>
         </SurfaceCard>
 
-        {/* Right Operations Column (4 cols) */}
-        <div className="flex flex-col gap-4 lg:col-span-4">
-          <div className="grid grid-cols-2 gap-3">
+        {/* Right Operations Column (4 cols on xl) */}
+        <div className="flex min-w-0 flex-col gap-4 xl:col-span-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-2">
             <MetricTile
               label="Surplus Pool"
               value={loading ? "…" : totalSurplusMeals}
@@ -277,9 +277,9 @@ export function OperationsDashboard({
       </div>
 
       {/* Lower Operations Grid */}
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {/* NGO Network Overview */}
-        <SurfaceCard>
+        <SurfaceCard className="min-w-0">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-display text-base font-semibold">NGO Network</h3>
             <StatusBadge tone="emerald">{ngos.length} Registered</StatusBadge>

@@ -36,9 +36,77 @@ const PIPELINE_NODES = [
 
 type NodeVisualState = "idle" | "running" | "completed" | "blocked" | "fallback";
 
+function formatFieldLabel(key: string): string {
+  return key
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function formatReadableValue(value: unknown): string {
+  if (value === null || value === undefined) return "None";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (typeof value === "number") return Number.isInteger(value) ? String(value) : value.toFixed(2);
+  if (typeof value === "string") return value.trim() || "—";
+  if (Array.isArray(value)) {
+    if (value.length === 0) return "None (0 items)";
+    const allPrimitives = value.every(
+      (item) => item === null || ["string", "number", "boolean"].includes(typeof item)
+    );
+    if (allPrimitives) return value.map((item) => formatReadableValue(item)).join(", ");
+    return `${value.length} item${value.length === 1 ? "" : "s"}`;
+  }
+  if (typeof value === "object") {
+    const entries = Object.entries(value as Record<string, unknown>);
+    if (entries.length === 0) return "None";
+    return entries
+      .slice(0, 4)
+      .map(([k, v]) => `${formatFieldLabel(k)}: ${formatReadableValue(v)}`)
+      .join(" · ");
+  }
+  return String(value);
+}
+
+function ReadableKeyValuePanel({
+  title,
+  data,
+  accentClass = "text-[var(--text-primary)]",
+}: {
+  title: string;
+  data: unknown;
+  accentClass?: string;
+}) {
+  const entries =
+    data && typeof data === "object" && !Array.isArray(data)
+      ? Object.entries(data as Record<string, unknown>)
+      : [];
+
+  return (
+    <div className="min-w-0 rounded-lg border border-[var(--border-subtle)]/70 bg-[var(--bg-canvas)]/70 p-3">
+      <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+        {title}
+      </p>
+      {entries.length === 0 ? (
+        <p className="text-xs text-[var(--text-muted)]">No fields recorded.</p>
+      ) : (
+        <dl className="space-y-1.5 text-xs">
+          {entries.map(([key, value]) => (
+            <div key={key} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+              <dt className="text-[var(--text-muted)]">{formatFieldLabel(key)}</dt>
+              <dd className={`font-medium ${accentClass} break-words text-right`}>
+                {formatReadableValue(value)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  );
+}
+
 export function CommandCenter({ activePlan, onPlanUpdated }: CommandCenterProps) {
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
   const [expandedIdx, setExpandedIdx] = useState<number | null>(0);
+  const [rawJsonOpen, setRawJsonOpen] = useState<Record<number, boolean>>({});
   const [playbackIdx, setPlaybackIdx] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -178,7 +246,7 @@ export function CommandCenter({ activePlan, onPlanUpdated }: CommandCenterProps)
         </div>
 
         <div className="overflow-x-auto pb-2">
-          <div className="flex min-w-[920px] items-stretch justify-between gap-2">
+          <div className="flex min-w-[880px] items-stretch justify-between gap-2 xl:min-w-0">
             {PIPELINE_NODES.map((node, index) => {
               const Icon = node.icon;
               const log = getNodeLog(node.id);
@@ -223,9 +291,9 @@ export function CommandCenter({ activePlan, onPlanUpdated }: CommandCenterProps)
                       </div>
                     </div>
 
-                    <div className="my-2.5">
-                      <p className="font-display text-xs font-bold">{node.label}</p>
-                      <p className="text-[11px] text-[var(--text-muted)]">{node.sub}</p>
+                    <div className="my-2.5 min-w-0">
+                      <p className="whitespace-nowrap font-display text-xs font-bold">{node.label}</p>
+                      <p className="truncate text-[11px] text-[var(--text-muted)]">{node.sub}</p>
                     </div>
 
                     <div className="flex items-center justify-between gap-1">
@@ -259,8 +327,8 @@ export function CommandCenter({ activePlan, onPlanUpdated }: CommandCenterProps)
       </SurfaceCard>
 
       {/* Execution Timeline & Expandable I/O Details */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        <SurfaceCard className="lg:col-span-8">
+      <div className="grid gap-5 xl:grid-cols-12">
+        <SurfaceCard className="min-w-0 xl:col-span-8">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-display text-base font-semibold">
               Recorded Execution Timeline &amp; Tool Calls
@@ -301,13 +369,13 @@ export function CommandCenter({ activePlan, onPlanUpdated }: CommandCenterProps)
                         onClick={() => setExpandedIdx(isOpen ? null : idx)}
                         className="flex w-full items-start justify-between gap-3 text-left"
                       >
-                        <div className="flex items-start gap-2.5">
+                        <div className="flex min-w-0 flex-1 items-start gap-2.5">
                           {isOpen ? (
-                            <ChevronDown className="mt-0.5 h-4 w-4 text-[#B9F568]" />
+                            <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-[#B9F568]" />
                           ) : (
-                            <ChevronRight className="mt-0.5 h-4 w-4 text-[var(--text-muted)]" />
+                            <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
                           )}
-                          <div>
+                          <div className="min-w-0">
                             <p className="text-sm font-semibold">
                               {log.agent ?? "System"}{" "}
                               <span className="font-normal text-[#B9F568]">· {log.tool}</span>
@@ -315,7 +383,7 @@ export function CommandCenter({ activePlan, onPlanUpdated }: CommandCenterProps)
                             <p className="mt-0.5 text-xs text-[var(--text-muted)]">{log.detail}</p>
                           </div>
                         </div>
-                        <div className="flex shrink-0 items-center gap-2">
+                        <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
                           <StatusBadge
                             tone={
                               log.status === "blocked"
@@ -338,22 +406,60 @@ export function CommandCenter({ activePlan, onPlanUpdated }: CommandCenterProps)
                       </button>
 
                       {isOpen && log.io_details && (
-                        <div className="mt-3 grid gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs md:grid-cols-2">
-                          <div className="rounded-lg bg-[var(--bg-canvas)]/80 p-2.5">
-                            <p className="mb-1 font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                              Input
-                            </p>
-                            <pre className="overflow-x-auto text-[11px] text-[var(--text-primary)]">
-                              {JSON.stringify(log.io_details.input ?? {}, null, 2)}
-                            </pre>
+                        <div className="mt-3 space-y-2.5 border-t border-[var(--border-subtle)] pt-3 text-xs">
+                          {/* Human-Readable Summary */}
+                          <div className="grid gap-2.5 md:grid-cols-2">
+                            <ReadableKeyValuePanel
+                              title="Input Summary"
+                              data={log.io_details.input ?? {}}
+                            />
+                            <ReadableKeyValuePanel
+                              title="Output Summary"
+                              data={log.io_details.output ?? {}}
+                              accentClass="text-[#B9F568]"
+                            />
                           </div>
-                          <div className="rounded-lg bg-[var(--bg-canvas)]/80 p-2.5">
-                            <p className="mb-1 font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                              Output
-                            </p>
-                            <pre className="overflow-x-auto text-[11px] text-[#B9F568]">
-                              {JSON.stringify(log.io_details.output ?? {}, null, 2)}
-                            </pre>
+
+                          {/* Nested Collapsible Raw JSON (Developer Mode) */}
+                          <div className="rounded-lg border border-[var(--border-subtle)]/70 bg-[var(--bg-canvas)]/50">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setRawJsonOpen((prev) => ({
+                                  ...prev,
+                                  [idx]: !prev[idx],
+                                }))
+                              }
+                              className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+                            >
+                              <span>View Raw JSON (Developer Mode)</span>
+                              {rawJsonOpen[idx] ? (
+                                <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#B9F568]" />
+                              ) : (
+                                <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+                              )}
+                            </button>
+
+                            {rawJsonOpen[idx] && (
+                              <div className="grid gap-2 border-t border-[var(--border-subtle)]/70 p-2.5 md:grid-cols-2">
+                                <div className="rounded-lg bg-[var(--bg-canvas)]/80 p-2.5">
+                                  <p className="mb-1 font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                                    Input JSON
+                                  </p>
+                                  <pre className="overflow-x-auto text-[11px] text-[var(--text-primary)]">
+                                    {JSON.stringify(log.io_details.input ?? {}, null, 2)}
+                                  </pre>
+                                </div>
+                                <div className="rounded-lg bg-[var(--bg-canvas)]/80 p-2.5">
+                                  <p className="mb-1 font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                                    Output JSON
+                                  </p>
+                                  <pre className="overflow-x-auto text-[11px] text-[#B9F568]">
+                                    {JSON.stringify(log.io_details.output ?? {}, null, 2)}
+                                  </pre>
+                                </div>
+                              </div>
+                            )}
                           </div>
                         </div>
                       )}
@@ -365,7 +471,7 @@ export function CommandCenter({ activePlan, onPlanUpdated }: CommandCenterProps)
         </SurfaceCard>
 
         {/* Decision Summary */}
-        <SurfaceCard className="lg:col-span-4">
+        <SurfaceCard className="min-w-0 xl:col-span-4">
           <h3 className="font-display text-base font-semibold">Coordinator Decision Summary</h3>
           <div className="mt-3 space-y-3 text-sm">
             {activePlan ? (

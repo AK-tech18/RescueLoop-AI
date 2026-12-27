@@ -79,18 +79,18 @@ export function NgoNetwork() {
         />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {filtered.map((ngo) => {
           const utilPct =
             ngo.capacity > 0 ? Math.min(100, Math.round((ngo.current_load / ngo.capacity) * 100)) : 0;
           return (
-            <SurfaceCard key={ngo.id} className="space-y-3">
+            <SurfaceCard key={ngo.id} className="min-w-0 space-y-3">
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-start gap-3">
-                  <div className="rounded-xl bg-[var(--bg-elevated)] p-2.5">
+                <div className="flex min-w-0 flex-1 items-start gap-3">
+                  <div className="shrink-0 rounded-xl bg-[var(--bg-elevated)] p-2.5">
                     <Building2 className="h-5 w-5 text-[#10B981]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-display text-base font-semibold">{ngo.name}</h3>
                       {ngo.is_demo && <StatusBadge tone="amber">DEMO</StatusBadge>}
