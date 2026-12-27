@@ -1,0 +1,52 @@
+flowchart TD
+    %% RescueLoop AI — Seven-Agent LangGraph Workflow
+    %% Exact execution sequence from backend/app/agents/graph.py (build_rescue_graph)
+
+    classDef entry fill:#E8F5EC,stroke:#047857,stroke-width:2px,color:#0B261C
+    classDef agent fill:#0B261C,stroke:#10B981,stroke-width:2px,color:#EDF4E9
+    classDef llm fill:#14382A,stroke:#B9F568,stroke-width:2.5px,color:#EDF4E9
+    classDef decision fill:#FFFBEB,stroke:#D97706,stroke-width:2.5px,color:#451A03
+    classDef service fill:#EFF6FF,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+    classDef opt fill:#FEF9E7,stroke:#B7791F,stroke-width:2px,color:#2D2208
+
+    START(["RescueState Input\nrequest · donor · ngos · vehicles\ndisruption · previous_allocations"]):::entry
+
+    subgraph LG["LangGraph StateGraph (rescue_graph)"]
+        N1["1. Supervisor Agent\nsupervisor_node\nIn: meals, minutes, verified, excluded,\ncompleted_total, disruption\nOut: mode, llm_model, strategy log"]:::llm
+
+        N2["2. Food Safety Agent\nfood_safety_node\nIn: request.verified, request.minutes\nOut: blocked (bool), safety log"]:::agent
+
+        GATE{"Conditional Edge:\nstate.blocked == True?"}:::decision
+
+        N3["3. NGO Demand Matching Agent\nngo_matching_node\nIn: ngos, excluded, completed, overrides\nOut: candidates (eligible NGOs)"]:::agent
+
+        N4["4. Logistics Agent\nlogistics_node\nIn: candidates, donor, vehicles,\ndelay_minutes, broken_vehicles\nOut: routed_candidates, active_vehicles"]:::agent
+
+        N5["5. Allocation Agent\nallocation_node\nIn: routed_candidates, remaining_meals,\ncompleted, active_vehicles, urgent_ngo_id\nOut: allocations, unallocated, solver_status"]:::agent
+
+        N6["6. Dynamic Replanning Agent\nreplanning_node\nIn: previous_allocations, allocations, disruption\nOut: before_after (deltas, totals)"]:::agent
+
+        N7["7. Impact Analysis Agent\nimpact_node\nIn: total_meals, allocated, delivered, blocked\nOut: impact metrics, summary, mode, logs"]:::llm
+    end
+
+    GROQ1["Groq API (openai/gpt-oss-120b)\nTool: assess_coordination_strategy\nFallback: llama-3.3-70b-versatile / deterministic"]:::service
+    OSRM["OSRM API (routing.py)\nDriving distance, ETA, GeoJSON\nFallback: 20 km/h + 10 min buffer"]:::service
+    ORTOOLS["Google OR-Tools CP-SAT (optimizer.py)\nObj: max rescued, priority*20,\nurgent+500, -distance*10"]:::opt
+    GROQ2["Groq API (openai/gpt-oss-120b)\ngenerate_plan_summary()\nFallback: deterministic 2-sentence text"]:::service
+
+    FINISH(["END\nPersist RescuePlan, Allocation,\nDisruptionEvent & AgentLog to SQLite"]):::entry
+
+    START --> N1
+    N1 <--> GROQ1
+    N1 --> N2
+    N2 --> GATE
+    GATE -->|"YES (Blocked)\nShort-circuit"| N7
+    GATE -->|"NO (Verified & >0 min)"| N3
+    N3 --> N4
+    N4 <--> OSRM
+    N4 --> N5
+    N5 <--> ORTOOLS
+    N5 --> N6
+    N6 --> N7
+    N7 <--> GROQ2
+    N7 --> FINISH

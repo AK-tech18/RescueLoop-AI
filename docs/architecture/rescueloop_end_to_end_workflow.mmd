@@ -1,0 +1,105 @@
+flowchart TD
+    %% RescueLoop AI — End-to-End System Workflow
+    %% Verified against backend/main.py, app/agents/graph.py, app/services/*, and frontend/src/*
+
+    classDef stakeholder fill:#E8F5EC,stroke:#0F6E4C,stroke-width:2px,color:#0B261C
+    classDef frontend fill:#FFFFFF,stroke:#10B981,stroke-width:2px,color:#0B261C
+    classDef backend fill:#F0FAF4,stroke:#047857,stroke-width:2px,color:#0B261C
+    classDef agent fill:#0B261C,stroke:#10B981,stroke-width:2px,color:#EDF4E9
+    classDef ai fill:#14382A,stroke:#B9F568,stroke-width:2px,color:#EDF4E9
+    classDef optimizer fill:#FEF9E7,stroke:#B7791F,stroke-width:2px,color:#2D2208
+    classDef external fill:#EFF6FF,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+    classDef db fill:#F3F4F6,stroke:#374151,stroke-width:2px,color:#111827
+    classDef decision fill:#FFFBEB,stroke:#D97706,stroke-width:2.5px,color:#451A03
+
+    subgraph S1["Stage 1: Stakeholder Input"]
+        DON["Food Donors\n(Surplus meals, expiry, verification)"]:::stakeholder
+        NGO["NGOs\n(Capacity, priority, active status)"]:::stakeholder
+        VEH["Transportation / Vehicles\n(Capacity meals, speed, status)"]:::stakeholder
+        OPS["Operational Requirements\n(Deadline minutes, exclusions)"]:::stakeholder
+    end
+
+    subgraph S2["Stage 2: Frontend & Backend API"]
+        FE["React + TypeScript + Tailwind UI\n(Vite SPA)"]:::frontend
+        API["FastAPI Backend (backend/main.py)\nCORS · Rate Limits · Body Size Limit\nPydantic Validation"]:::backend
+        PS["planner_service.py\nexecute_rescue_plan() / apply_disruption_and_replan()\nconfirm_delivery()"]:::backend
+        DB[("SQLite Database\nvia SQLAlchemy ORM\nDonor · Donation · NGO · Vehicle\nRescuePlan · Allocation · Delivery\nDisruptionEvent · AgentLog")]:::db
+    end
+
+    subgraph S3["Stage 3: LangGraph Multi-Agent Orchestration (app/agents/graph.py)"]
+        A1["1. Supervisor Agent\n(supervisor_node)\nStrategy selection & fallback"]:::ai
+        A2["2. Food Safety Agent\n(food_safety_node)\nHuman verification & expiry gate"]:::agent
+        GATE{"Safety Gate\nverified && minutes > 0?"}:::decision
+        A3["3. NGO Demand Matching Agent\n(ngo_matching_node)\nFilter active, exclusions, capacity"]:::agent
+        A4["4. Logistics Agent\n(logistics_node)\nFleet check & ETA feasibility"]:::agent
+        A5["5. Allocation Agent\n(allocation_node)\nOR-Tools CP-SAT optimization"]:::agent
+        A6["6. Dynamic Replanning Agent\n(replanning_node)\nBefore/after delta diff"]:::agent
+        A7["7. Impact Analysis Agent\n(impact_node)\n0.4 kg/meal · 2.5 kg CO2e/kg · Summary"]:::ai
+    end
+
+    subgraph EXT["Supporting Services"]
+        GROQ["Groq API\nopenai/gpt-oss-120b\n(Fallback: llama-3.3-70b-versatile)"]:::ai
+        ORT["Google OR-Tools CP-SAT\n(app/services/optimizer.py)\nMax rescued meals, priority,\nurgent bonus, min distance"]:::optimizer
+        OSRM["OSRM Driving Route API\n(app/services/routing.py)\nFallback: 20 km/h + 10 min buffer"]:::external
+    end
+
+    subgraph S5["Stage 5: Map Visualization"]
+        MAP["Leaflet + OpenStreetMap\n(OSRM road geometry or\nestimated fallback polylines)"]:::frontend
+    end
+
+    subgraph S6["Stage 6: Operational Monitoring"]
+        MON_DASH["OperationsDashboard.tsx\nLive KPIs & Network Map"]:::frontend
+        MON_CMD["CommandCenter.tsx\n7-Agent Pipeline & Timeline"]:::frontend
+        MON_LIVE["LiveOperations.tsx\nDispatch & Delivery Confirm"]:::frontend
+        MON_PLAN["RescuePlanner.tsx\nPlan & 6-Scenario Simulator"]:::frontend
+        MON_DIR["DonationManagement · DonorManagement\nNgoNetwork · ImpactIntelligence"]:::frontend
+    end
+
+    subgraph S7["Stage 7: Disruption Detection & Dynamic Replanning"]
+        DD{"Disruption Detected?\n(6 implemented types)"}:::decision
+        KEEP["Continue Planned Operations\nDisplay current allocations & routes"]:::backend
+        REPLAN["POST /replan\nngo_rejection · capacity_reduction\ndelivery_delay · vehicle_breakdown\nexpiry_constraint · urgent_requirement\nPreserve confirmed deliveries"]:::decision
+    end
+
+    %% Stage 1 -> Stage 2
+    DON --> FE
+    NGO --> FE
+    VEH --> FE
+    OPS --> FE
+    FE -->|"REST JSON\n/plan /replan /donors\n/donations /recipients\n/vehicles /impact"| API
+    API --> PS
+    API <--> DB
+    PS <--> DB
+
+    %% Stage 2 -> Stage 3
+    PS -->|"RescueState input"| A1
+    A1 <-->|"Tool call:\nassess_coordination_strategy"| GROQ
+    A1 --> A2
+    A2 --> GATE
+    GATE -->|"No (Blocked)"| A7
+    GATE -->|"Yes (Allowed)"| A3
+    A3 --> A4
+    A4 <-->|"Driving ETA & geometry"| OSRM
+    A4 --> A5
+    A5 <-->|"solve_allocations()"| ORT
+    A5 --> A6
+    A6 --> A7
+    A7 <-->|"generate_plan_summary()"| GROQ
+    A7 -->|"Result state + logs"| PS
+
+    %% Stage 3 -> Stage 5 & Stage 6
+    PS -->|"Allocations + route_geometry"| MAP
+    MAP --> MON_DASH
+    MAP --> MON_LIVE
+    PS --> MON_DASH
+    PS --> MON_CMD
+    PS --> MON_LIVE
+    PS --> MON_PLAN
+    API --> MON_DIR
+
+    %% Stage 7 Loop
+    MON_LIVE --> DD
+    MON_PLAN --> DD
+    DD -->|"NO"| KEEP
+    DD -->|"YES"| REPLAN
+    REPLAN -->|"Updated PlanRequest\nprevious_plan_id + completed"| PS

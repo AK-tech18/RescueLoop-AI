@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowLime" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B45309"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#06281E" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="1120" fill="#F6FBF8"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1600" height="78" fill="#0B261C"/>
+  <rect x="0" y="75" width="1600" height="3" fill="#B9F568"/>
+  <text x="40" y="36" fill="#FFFFFF" font-size="24" font-weight="700">RescueLoop AI — End-to-End System Workflow Architecture</text>
+  <text x="40" y="59" fill="#B9F568" font-size="13" font-weight="500">Verified against backend/main.py · app/agents/graph.py · app/services/* · frontend/src/*</text>
+
+  <!-- Legend -->
+  <g transform="translate(970, 22)">
+    <rect x="0" y="0" width="14" height="14" rx="3" fill="#E8F5EC" stroke="#0F6E4C" stroke-width="1.5"/>
+    <text x="20" y="12" fill="#E5F3EC" font-size="11">Stakeholder</text>
+    <rect x="105" y="0" width="14" height="14" rx="3" fill="#0B261C" stroke="#10B981" stroke-width="1.5"/>
+    <text x="125" y="12" fill="#E5F3EC" font-size="11">LangGraph Agent</text>
+    <rect x="235" y="0" width="14" height="14" rx="3" fill="#14382A" stroke="#B9F568" stroke-width="1.5"/>
+    <text x="255" y="12" fill="#E5F3EC" font-size="11">Groq AI</text>
+    <rect x="320" y="0" width="14" height="14" rx="3" fill="#FEF9E7" stroke="#B7791F" stroke-width="1.5"/>
+    <text x="340" y="12" fill="#E5F3EC" font-size="11">OR-Tools</text>
+    <rect x="410" y="0" width="14" height="14" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="430" y="12" fill="#E5F3EC" font-size="11">OSRM External</text>
+    <rect x="525" y="0" width="14" height="14" rx="3" fill="#F3F4F6" stroke="#374151" stroke-width="1.5"/>
+    <text x="545" y="12" fill="#E5F3EC" font-size="11">SQLite DB</text>
+  </g>
+
+  <!-- Stage 1: Stakeholder Input -->
+  <rect x="36" y="102" width="1528" height="106" rx="12" fill="#FFFFFF" stroke="#CBE3D6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="36" y="102" width="180" height="28" rx="6" fill="#0F6E4C"/>
+  <text x="48" y="121" fill="#FFFFFF" font-size="12" font-weight="700">STAGE 1 · STAKEHOLDER INPUT</text>
+
+  <g transform="translate(66, 140)">
+    <rect x="0" y="0" width="320" height="54" rx="10" fill="#E8F5EC" stroke="#0F6E4C" stroke-width="1.5"/>
+    <text x="16" y="23" fill="#0B261C" font-size="13" font-weight="700">Food Donors</text>
+    <text x="16" y="41" fill="#2F5A48" font-size="11">Surplus meals · Food type · Storage · Expiry</text>
+
+    <rect x="355" y="0" width="320" height="54" rx="10" fill="#E8F5EC" stroke="#0F6E4C" stroke-width="1.5"/>
+    <text x="371" y="23" fill="#0B261C" font-size="13" font-weight="700">NGOs</text>
+    <text x="371" y="41" fill="#2F5A48" font-size="11">Capacity · Priority score · Location · Active flag</text>
+
+    <rect x="710" y="0" width="320" height="54" rx="10" fill="#E8F5EC" stroke="#0F6E4C" stroke-width="1.5"/>
+    <text x="726" y="23" fill="#0B261C" font-size="13" font-weight="700">Transportation / Vehicles</text>
+    <text x="726" y="41" fill="#2F5A48" font-size="11">Fleet capacity (meals) · Speed · Status</text>
+
+    <rect x="1065" y="0" width="390" height="54" rx="10" fill="#E8F5EC" stroke="#0F6E4C" stroke-width="1.5"/>
+    <text x="1081" y="23" fill="#0B261C" font-size="13" font-weight="700">Operational Requirements</text>
+    <text x="1081" y="41" fill="#2F5A48" font-size="11">Delivery deadline (min) · Human verification · Exclusions</text>
+  </g>
+
+  <!-- Stage 2: Frontend & Backend -->
+  <rect x="36" y="230" width="1528" height="122" rx="12" fill="#FFFFFF" stroke="#CBE3D6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="36" y="230" width="240" height="28" rx="6" fill="#047857"/>
+  <text x="48" y="249" fill="#FFFFFF" font-size="12" font-weight="700">STAGE 2 · FRONTEND &amp; BACKEND API</text>
+
+  <rect x="66" y="272" width="310" height="62" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+  <text x="82" y="297" fill="#0B261C" font-size="13" font-weight="700">React + TypeScript + Tailwind UI</text>
+  <text x="82" y="317" fill="#3B6353" font-size="11">Vite SPA · Emerald Intelligence Dashboard</text>
+
+  <rect x="446" y="272" width="340" height="62" rx="10" fill="#F0FAF4" stroke="#047857" stroke-width="2"/>
+  <text x="462" y="297" fill="#0B261C" font-size="13" font-weight="700">FastAPI Backend (backend/main.py)</text>
+  <text x="462" y="317" fill="#3B6353" font-size="11">Pydantic Validation · Rate Limits · CORS · REST</text>
+
+  <rect x="856" y="272" width="340" height="62" rx="10" fill="#F0FAF4" stroke="#047857" stroke-width="2"/>
+  <text x="872" y="297" fill="#0B261C" font-size="13" font-weight="700">planner_service.py</text>
+  <text x="872" y="317" fill="#3B6353" font-size="11">execute_rescue_plan · replan · confirm_delivery</text>
+
+  <rect x="1266" y="272" width="266" height="62" rx="10" fill="#F3F4F6" stroke="#374151" stroke-width="2"/>
+  <text x="1282" y="297" fill="#111827" font-size="13" font-weight="700">SQLite + SQLAlchemy ORM</text>
+  <text x="1282" y="317" fill="#4B5563" font-size="11">Donor · Donation · NGO · Vehicle · Logs</text>
+
+  <line x1="800" y1="194" x2="800" y2="228" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="376" y1="303" x2="444" y2="303" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="786" y1="303" x2="854" y2="303" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1196" y1="303" x2="1264" y2="303" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1266" y1="316" x2="1198" y2="316" stroke="#374151" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: LangGraph Multi-Agent Orchestration -->
+  <rect x="36" y="376" width="1528" height="238" rx="12" fill="#0E2A1F" stroke="#10B981" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="36" y="376" width="380" height="28" rx="6" fill="#10B981"/>
+  <text x="48" y="395" fill="#081510" font-size="12" font-weight="700">STAGE 3 · LANGGRAPH MULTI-AGENT ORCHESTRATION (7 AGENTS)</text>
+
+  <!-- Agent Row -->
+  <g transform="translate(56, 424)">
+    <!-- 1 -->
+    <rect x="0" y="0" width="186" height="92" rx="10" fill="#14382A" stroke="#B9F568" stroke-width="2"/>
+    <text x="12" y="21" fill="#B9F568" font-size="10" font-weight="700">01 · GROQ / FALLBACK</text>
+    <text x="12" y="41" fill="#FFFFFF" font-size="12.5" font-weight="700">Supervisor Agent</text>
+    <text x="12" y="59" fill="#C4DFD2" font-size="10.5">Tool-calling strategy</text>
+    <text x="12" y="75" fill="#C4DFD2" font-size="10.5">selection &amp; routing</text>
+
+    <!-- 2 -->
+    <rect x="212" y="0" width="186" height="92" rx="10" fill="#0B261C" stroke="#10B981" stroke-width="1.8"/>
+    <text x="224" y="21" fill="#10B981" font-size="10" font-weight="700">02 · SAFETY GATE</text>
+    <text x="224" y="41" fill="#FFFFFF" font-size="12.5" font-weight="700">Food Safety Agent</text>
+    <text x="224" y="59" fill="#C4DFD2" font-size="10.5">verified == true &amp;&amp;</text>
+    <text x="224" y="75" fill="#C4DFD2" font-size="10.5">minutes &gt; 0 check</text>
+
+    <!-- 3 -->
+    <rect x="424" y="0" width="186" height="92" rx="10" fill="#0B261C" stroke="#10B981" stroke-width="1.8"/>
+    <text x="436" y="21" fill="#10B981" font-size="10" font-weight="700">03 · MATCHING</text>
+    <text x="436" y="41" fill="#FFFFFF" font-size="12" font-weight="700">NGO Demand Matching</text>
+    <text x="436" y="59" fill="#C4DFD2" font-size="10.5">Active, exclusions &amp;</text>
+    <text x="436" y="75" fill="#C4DFD2" font-size="10.5">effective cap &gt; done</text>
+
+    <!-- 4 -->
+    <rect x="636" y="0" width="186" height="92" rx="10" fill="#0B261C" stroke="#10B981" stroke-width="1.8"/>
+    <text x="648" y="21" fill="#10B981" font-size="10" font-weight="700">04 · ROUTING / FLEET</text>
+    <text x="648" y="41" fill="#FFFFFF" font-size="12.5" font-weight="700">Logistics Agent</text>
+    <text x="648" y="59" fill="#C4DFD2" font-size="10.5">Active vehicles &amp; ETA</text>
+    <text x="648" y="75" fill="#C4DFD2" font-size="10.5">within deadline</text>
+
+    <!-- 5 -->
+    <rect x="848" y="0" width="186" height="92" rx="10" fill="#0B261C" stroke="#10B981" stroke-width="1.8"/>
+    <text x="860" y="21" fill="#D9B878" font-size="10" font-weight="700">05 · OPTIMIZER</text>
+    <text x="860" y="41" fill="#FFFFFF" font-size="12.5" font-weight="700">Allocation Agent</text>
+    <text x="860" y="59" fill="#C4DFD2" font-size="10.5">OR-Tools CP-SAT</text>
+    <text x="860" y="75" fill="#C4DFD2" font-size="10.5">constrained solver</text>
+
+    <!-- 6 -->
+    <rect x="1060" y="0" width="186" height="92" rx="10" fill="#0B261C" stroke="#10B981" stroke-width="1.8"/>
+    <text x="1072" y="21" fill="#10B981" font-size="10" font-weight="700">06 · DIFF ENGINE</text>
+    <text x="1072" y="41" fill="#FFFFFF" font-size="12" font-weight="700">Dynamic Replanning</text>
+    <text x="1072" y="59" fill="#C4DFD2" font-size="10.5">Before vs After deltas</text>
+    <text x="1072" y="75" fill="#C4DFD2" font-size="10.5">for disruptions</text>
+
+    <!-- 7 -->
+    <rect x="1272" y="0" width="206" height="92" rx="10" fill="#14382A" stroke="#B9F568" stroke-width="2"/>
+    <text x="1284" y="21" fill="#B9F568" font-size="10" font-weight="700">07 · METRICS + SUMMARY</text>
+    <text x="1284" y="41" fill="#FFFFFF" font-size="12.5" font-weight="700">Impact Analysis Agent</text>
+    <text x="1284" y="59" fill="#C4DFD2" font-size="10.5">0.4 kg/meal · 2.5 CO2e</text>
+    <text x="1284" y="75" fill="#C4DFD2" font-size="10.5">Groq / fallback summary</text>
+
+    <!-- Arrows between agents -->
+    <line x1="186" y1="46" x2="210" y2="46" stroke="#10B981" stroke-width="2" marker-end="url(#arrowLime)"/>
+    <line x1="398" y1="46" x2="422" y2="46" stroke="#10B981" stroke-width="2" marker-end="url(#arrowLime)"/>
+    <line x1="610" y1="46" x2="634" y2="46" stroke="#10B981" stroke-width="2" marker-end="url(#arrowLime)"/>
+    <line x1="822" y1="46" x2="846" y2="46" stroke="#10B981" stroke-width="2" marker-end="url(#arrowLime)"/>
+    <line x1="1034" y1="46" x2="1058" y2="46" stroke="#10B981" stroke-width="2" marker-end="url(#arrowLime)"/>
+    <line x1="1246" y1="46" x2="1270" y2="46" stroke="#10B981" stroke-width="2" marker-end="url(#arrowLime)"/>
+
+    <!-- Blocked short-circuit -->
+    <path d="M 305 92 L 305 112 L 1375 112 L 1375 94" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowAmber)"/>
+    <text x="720" y="108" fill="#FDE68A" font-size="10.5" font-weight="600">If blocked (unverified or deadline ≤ 0): short-circuit directly to Impact Analysis Agent</text>
+  </g>
+
+  <!-- Supporting services bar inside Stage 3/4/5 -->
+  <g transform="translate(56, 548)">
+    <rect x="0" y="0" width="290" height="48" rx="8" fill="#14382A" stroke="#B9F568" stroke-width="1.5"/>
+    <text x="14" y="21" fill="#B9F568" font-size="11" font-weight="700">Groq API · openai/gpt-oss-120b</text>
+    <text x="14" y="37" fill="#D2E8DD" font-size="10">Fallback: llama-3.3-70b-versatile / deterministic</text>
+
+    <rect x="570" y="0" width="290" height="48" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="584" y="21" fill="#1E3A8A" font-size="11" font-weight="700">OSRM Driving Route API (routing.py)</text>
+    <text x="584" y="37" fill="#1E40AF" font-size="10">Fallback: 20 km/h + 10 min handoff buffer</text>
+
+    <rect x="890" y="0" width="320" height="48" rx="8" fill="#FEF9E7" stroke="#B7791F" stroke-width="1.5"/>
+    <text x="904" y="21" fill="#78350F" font-size="11" font-weight="700">Google OR-Tools CP-SAT (optimizer.py)</text>
+    <text x="904" y="37" fill="#92400E" font-size="10">Max rescued meals · Priority · Urgent · Min km</text>
+  </g>
+
+  <line x1="1026" y1="334" x2="1026" y2="374" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4, 5, 6 Row -->
+  <rect x="36" y="640" width="490" height="175" rx="12" fill="#FFFFFF" stroke="#CBE3D6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="36" y="640" width="250" height="28" rx="6" fill="#0F6E4C"/>
+  <text x="48" y="659" fill="#FFFFFF" font-size="12" font-weight="700">STAGE 4 · ALLOCATION CONSTRAINTS</text>
+  <text x="56" y="694" fill="#0B261C" font-size="12.5" font-weight="700">OR-Tools CP-SAT Model</text>
+  <text x="56" y="718" fill="#2F5A48" font-size="11.5">• sum(meals) ≤ min(remaining, total_vehicle_cap)</text>
+  <text x="56" y="739" fill="#2F5A48" font-size="11.5">• Per NGO: 0 ≤ alloc ≤ (capacity − completed)</text>
+  <text x="56" y="760" fill="#2F5A48" font-size="11.5">• Weight: 10000 + priority×20 + urgent(500) − km×10</text>
+  <text x="56" y="781" fill="#2F5A48" font-size="11.5">• Greedy vehicle fit assignment after solve</text>
+
+  <rect x="554" y="640" width="490" height="175" rx="12" fill="#FFFFFF" stroke="#CBE3D6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="554" y="640" width="250" height="28" rx="6" fill="#1D4ED8"/>
+  <text x="566" y="659" fill="#FFFFFF" font-size="12" font-weight="700">STAGE 5 · ROUTING &amp; MAP VISUAL</text>
+  <text x="574" y="694" fill="#0B261C" font-size="12.5" font-weight="700">Route Calculation (Backend)</text>
+  <text x="574" y="716" fill="#1E40AF" font-size="11.5">OSRM API returns road distance, ETA &amp; GeoJSON</text>
+  <text x="574" y="735" fill="#4B5563" font-size="11">Fallback uses straight line &amp; 20 km/h estimate</text>
+  <text x="574" y="762" fill="#0B261C" font-size="12.5" font-weight="700">Map Visualization (Frontend)</text>
+  <text x="574" y="784" fill="#2F5A48" font-size="11.5">Leaflet + OpenStreetMap tiles &amp; route polylines</text>
+
+  <rect x="1072" y="640" width="492" height="175" rx="12" fill="#FFFFFF" stroke="#CBE3D6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="1072" y="640" width="270" height="28" rx="6" fill="#047857"/>
+  <text x="1084" y="659" fill="#FFFFFF" font-size="12" font-weight="700">STAGE 6 · OPERATIONAL MONITORING</text>
+  <text x="1092" y="695" fill="#0B261C" font-size="12" font-weight="700">• OperationsDashboard.tsx — KPIs &amp; Map</text>
+  <text x="1092" y="718" fill="#0B261C" font-size="12" font-weight="700">• CommandCenter.tsx — 7-Agent Timeline</text>
+  <text x="1092" y="741" fill="#0B261C" font-size="12" font-weight="700">• LiveOperations.tsx — Dispatch &amp; Confirm</text>
+  <text x="1092" y="764" fill="#0B261C" font-size="12" font-weight="700">• RescuePlanner.tsx · DisruptionPlayground.tsx</text>
+  <text x="1092" y="787" fill="#0B261C" font-size="12" font-weight="700">• Donations · Donors · NGO Network · Impact</text>
+
+  <line x1="281" y1="614" x2="281" y2="638" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="799" y1="614" x2="799" y2="638" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1318" y1="614" x2="1318" y2="638" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 7: Disruption Detection & Dynamic Replanning -->
+  <rect x="36" y="844" width="1528" height="206" rx="12" fill="#FFFDF5" stroke="#D97706" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="36" y="844" width="380" height="28" rx="6" fill="#B45309"/>
+  <text x="48" y="863" fill="#FFFFFF" font-size="12" font-weight="700">STAGE 7 · DISRUPTION DETECTION &amp; DYNAMIC REPLANNING</text>
+
+  <!-- Decision Box -->
+  <polygon points="240,896 365,952 240,1008 115,952" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="240" y="947" text-anchor="middle" fill="#451A03" font-size="12.5" font-weight="700">Disruption</text>
+  <text x="240" y="965" text-anchor="middle" fill="#451A03" font-size="12.5" font-weight="700">Detected?</text>
+
+  <!-- NO branch -->
+  <rect x="445" y="896" width="350" height="58" rx="10" fill="#E8F5EC" stroke="#0F6E4C" stroke-width="1.8"/>
+  <text x="462" y="921" fill="#0B261C" font-size="12.5" font-weight="700">NO → Continue Planned Operations</text>
+  <text x="462" y="940" fill="#2F5A48" font-size="11">Display active allocations, routes &amp; delivery progress</text>
+
+  <!-- YES branch -->
+  <rect x="445" y="968" width="900" height="64" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+  <text x="462" y="993" fill="#78350F" font-size="12.5" font-weight="700">YES → Trigger POST /replan (apply_disruption_and_replan)</text>
+  <text x="462" y="1014" fill="#92400E" font-size="11">6 Types: ngo_rejection · capacity_reduction · delivery_delay · vehicle_breakdown · expiry_constraint · urgent_requirement (preserves completed deliveries)</text>
+
+  <!-- Feedback Arrow -->
+  <path d="M 1345 1000 L 1510 1000 L 1510 492 L 1538 492" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <path d="M 1510 492 L 1510 303 L 1200 303" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrowAmber)"/>
+  <text x="1428" y="990" fill="#92400E" font-size="10.5" font-weight="700">Re-run Graph</text>
+
+  <line x1="365" y1="925" x2="443" y2="925" stroke="#0F6E4C" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="394" y="918" fill="#0F6E4C" font-size="10.5" font-weight="700">NO</text>
+  <line x1="365" y1="985" x2="443" y2="985" stroke="#B45309" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <text x="392" y="978" fill="#B45309" font-size="10.5" font-weight="700">YES</text>
+
+  <line x1="1318" y1="815" x2="1318" y2="842" stroke="#B45309" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Footer -->
+  <text x="36" y="1086" fill="#3B6353" font-size="11">RescueLoop AI Architecture Diagram · Generated strictly from repository source code · Emerald Intelligence Theme</text>
+</svg>
