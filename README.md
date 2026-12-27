@@ -1,6 +1,18 @@
 # RescueLoop AI
 A food rescue coordination prototype for fictional recipients. LangGraph conditionally executes safety, matching, OR-Tools allocation and Groq summary nodes. Rejection triggers a new plan. The LLM currently summarizes rather than selecting tools; no real dispatch, persistent database, road routing or independent monitoring is implemented. All recipients are fictional. Travel times are estimates assuming independent trips at 20 km/h plus 10 minutes. Human verification is simulated, not certification.
 
+## System Architecture
+
+### End-to-End System Workflow
+![RescueLoop AI End-to-End Architecture](docs/architecture/rescueloop_end_to_end_workflow.svg)
+
+*End-to-end architecture showing stakeholder inputs, the React + TypeScript frontend, FastAPI backend and SQLite/SQLAlchemy persistence, LangGraph multi-agent orchestration, Google OR-Tools CP-SAT optimization, OSRM routing with fallback estimates, operational monitoring, and the disruption replanning loop.*
+
+### Seven-Agent LangGraph Workflow
+![RescueLoop AI Seven-Agent Workflow](docs/architecture/rescueloop_agent_workflow.svg)
+
+*Zoomed-in view of the seven LangGraph agents (`supervisor_node`, `food_safety_node`, `ngo_matching_node`, `logistics_node`, `allocation_node`, `replanning_node`, and `impact_node`), including inputs, outputs, the conditional safety gate short-circuit, and integrations with Groq, OSRM, and OR-Tools.*
+
 ## Windows setup (two CMD windows)
 Backend, from project root:
 ```cmd
